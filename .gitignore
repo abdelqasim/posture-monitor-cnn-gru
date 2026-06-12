@@ -1,0 +1,30 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# MLflow experiment runs (local only, too large)
+mlruns/
+scripts/mlruns/
+
+# Trained model weights (large binary files)
+scripts/models/*.h5
+
+# Dataset files (large binary)
+data/*.npy
+*.npy
+
+# System
+.DS_Store
+*.log

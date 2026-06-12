@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: posture-checker-app
+    ports:
+      - "8501:8501"    # Streamlit app
+      - "5002:5000"    # MLflow tracking UI
+    volumes:
+      - .:/app
+    stdin_open: true
+    tty: true
+    # Uncomment below if using webcam on Linux
+    # devices:
+    #   - "/dev/video0:/dev/video0"
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow
+    container_name: mlflow-server
+    environment:
+      - MLFLOW_BACKEND_STORE_URI=./mlruns
+      - MLFLOW_DEFAULT_ARTIFACT_ROOT=./mlruns
+    volumes:
+      - ./mlruns:/mlruns
+    ports:
+      - "5002:5000"  # Map MLflow UI to port 5001 externally
+    command: mlflow ui --host 0.0.0.0 --port 6000

@@ -1,0 +1,11 @@
+streamlit
+opencv-python
+mediapipe
+tensorflow==2.11.0
+mlflow
+scikit-learn
+pandas
+numpy
+keras
+opencv-python
+streamlit
